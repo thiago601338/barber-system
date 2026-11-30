@@ -1,13 +1,25 @@
 [build]
-  command = "npm run build"
+  command = "node scripts/build-hostinger-preview.mjs"
   publish = "dist"
 
+[build.environment]
+  VITE_BARBER_DRAFT_DIRECT_MEDIA = "true"
+
 [functions]
-  directory = "netlify/functions"
+  directory = "netlify/preview-functions"
   node_bundler = "esbuild"
 
-[images]
-  remote_images = ["https://oyjiiqbsbshfdgdaxbus\\.supabase\\.co/storage/v1/object/public/shop-assets/.*"]
+[[redirects]]
+  from = "/api/*"
+  to = "/hostinger-preview-unavailable.txt"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.netlify/functions/*"
+  to = "/hostinger-preview-unavailable.txt"
+  status = 404
+  force = true
 
 [[redirects]]
   from = "/"
@@ -19,3 +31,9 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

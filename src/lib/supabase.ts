@@ -3,7 +3,8 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 const url = import.meta.env.VITE_SUPABASE_URL?.trim()
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim()
 
-export const isConfigured = Boolean(url && key)
+const draft = import.meta.env.VITE_BARBER_DRAFT_DIRECT_MEDIA === 'true'
+export const isConfigured = Boolean(url && key && (!draft || url === 'https://api-barber.goobusca.com.br'))
 export const supabase: SupabaseClient | null = isConfigured
   ? createClient(url, key, {
       auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true },
