@@ -7,7 +7,10 @@
   node_bundler = "esbuild"
 
 [images]
-  remote_images = ["https://oyjiiqbsbshfdgdaxbus\\.supabase\\.co/storage/v1/object/public/shop-assets/.*"]
+  remote_images = [
+    "https://oyjiiqbsbshfdgdaxbus\\.supabase\\.co/storage/v1/object/public/shop-assets/.*",
+    "https://api-barber\\.goobusca\\.com\\.br/storage/v1/object/public/shop-assets/.*",
+  ]
 
 [[redirects]]
   from = "/"
